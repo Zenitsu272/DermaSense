@@ -33,3 +33,10 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local evaluation kits and presentation documents
+/demo/
+/reports/
+*.pdf
+*.pptx
+*.docx

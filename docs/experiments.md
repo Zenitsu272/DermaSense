@@ -24,19 +24,19 @@ The fixed settings are seed 1337, batch size 8, AdamW, new-layer learning rate 1
 
 If a fine-tuned candidate wins, its selected epoch count and clinical weight are locked, then the schedule is replayed starting from the previous 575-image refit checkpoint. The clinical head is fitted on those 575 development images. If the earlier fusion candidate wins, only its head is refitted against the corresponding pre-existing development image model. Neither final refit has a separate validation score.
 
-After the fine-tuning search, `ensemble_followup.py` compares the two individual winners and an equal mean of their probabilities. Its three candidate weights (0, 0.5, 1) are recorded before comparison. It refits only the components required by the winner. Only that final selected package is evaluated. Evaluation checks patient, lesion-ID and exact-image separation, saves checkpoint and source hashes, then records metrics, predictions and 1,000 patient-cluster bootstrap replicates. The original test partition has already been inspected in earlier project work, so any new score is still a reused benchmark result, not independent clinical validation. Searching more candidates also increases validation overfitting risk.
+After the fine-tuning search, `ensemble_followup.py` compares the two individual winners and an equal mean of their probabilities. Its three candidate weights (0, 0.5, 1) are recorded before comparison. It refits only the components required by the winner. Only that final selected package is evaluated. Evaluation checks patient, lesion-ID and exact-image separation, saves checkpoint and source hashes, then records metrics, predictions and 1,000 patient-cluster bootstrap replicates. The original test partition has already been inspected in earlier development, so any new score is still a reused benchmark result, not independent clinical validation. Searching more candidates also increases validation overfitting risk.
 
 ## Completed outcome
 
 The clinical blend at 320px, with C=0.1 and a 10% clinical probability contribution, won at **94.79% validation accuracy**. Mixup training stopped after 12 epochs, with its best checkpoint at epoch 4 and **93.75% validation accuracy**. Equal averaging did not improve the validation selection.
 
-After fitting the selected clinical head on all 575 development images, the final system scored **86.46% test accuracy (83/96)**, macro F1 **0.8639**, and macro ROC-AUC **0.9680**. This is below the earlier **87.50% (84/96)** refits. The previous model is preserved, and the above-90% test target remains unmet. This unsuccessful follow-up is retained to make the experiment history transparent.
+After fitting the selected clinical head on all 575 development images, the final system scored **86.46% test accuracy (83/96)**, macro F1 **0.8639**, and macro ROC-AUC **0.9680**. This is below the earlier **87.50% (84/96)** refits. The previous model remains the recommended checkpoint based on this benchmark. This unsuccessful follow-up is retained to make the experiment history transparent.
 
 The higher validation score did not translate to a higher test score. No claim that clinical late fusion improves generalization is supported by this experiment. Neither the 66-head search nor the mixup run justifies presenting 94.79% as final-model test accuracy.
 
 ## Commands
 
-For an existing project workspace that contains the earlier completed runs:
+For an existing workspace that contains the earlier completed runs:
 
 ```powershell
 python clinical_fusion.py search --workspace PATH_TO_WORKSPACE
